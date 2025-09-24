@@ -299,6 +299,10 @@ export class GenericOAuth2Web extends WebPlugin implements GenericOAuth2Plugin {
         authorizationResponse,
         accessTokenResponse,
       );
+      if (this.webOptions.pkceEnabled) {
+        // #288 - Expose code_verifier if PKCE is enabled
+        (resp as any)['code_verifier'] = this.webOptions.pkceCodeVerifier;
+      }
       if (this.webOptions.logsEnabled) {
         this.doLog(this.MSG_RETURNED_TO_JS, resp);
       }
