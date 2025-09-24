@@ -486,6 +486,12 @@ public class GenericOAuth2Plugin extends Plugin {
     private void resolveAuthorizationResponse(PluginCall savedCall, AuthorizationResponse authorizationResponse) {
         JSObject json = new JSObject();
         OAuth2Utils.assignResponses(json, null, authorizationResponse, null);
+
+        // #288 - Expose code_verifier if PKCE is enabled
+        if (oauth2Options.isPkceEnabled()) {
+            json.put("code_verifier", oauth2Options.getPkceCodeVerifier());
+        }
+
         savedCall.resolve(json);
     }
 
